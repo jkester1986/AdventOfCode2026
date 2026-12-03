@@ -12,22 +12,26 @@ fs.readFile("Day3.txt", "utf8", function (err, data) {
   for (let row = 0; row < size; row++) {
     for (let col = 0; col < size; col++) {
       for (distance = 1; distance < size; distance++) {
-        const topLeft = rows[row][col];
-        const topRight = rows[row][col + distance];
-        const bottomLeft = rows[row + distance]?.[col];
-        const bottomRight = rows[row + distance]?.[col + distance];
+        // well, this certainly doesn't seem efficient for rotating, it takes 20s to run, but it works
+        for (rotation = 0; rotation <= size; rotation++) {
+          const topLeft = rows[row][col];
+          const topRight = rows[row + rotation]?.[col + distance];
+          const bottomRight =
+            rows[row + rotation + distance]?.[col - rotation + distance];
+          const bottomLeft = rows[row + distance]?.[col - rotation];
 
-        if (
-          topLeft === "#" &&
-          topRight === "#" &&
-          bottomLeft === "#" &&
-          bottomRight === "#"
-        ) {
-          squareCount++;
+          if (
+            topLeft === "#" &&
+            topRight === "#" &&
+            bottomLeft === "#" &&
+            bottomRight === "#"
+          ) {
+            squareCount++;
+          }
         }
       }
     }
   }
 
-  console.log("P1:", squareCount);
+  console.log("P2:", squareCount);
 });
