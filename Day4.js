@@ -1,30 +1,28 @@
 fs = require("fs");
+
 fs.readFile("Day4.txt", "utf8", function (err, data) {
   if (err) {
     return console.log(err);
   }
+
   let lines = data.split("\n");
+  let singleLine = lines.join("");
 
-  let numInstructionsRequired = lines.reduce((acc, line) => {
-    let characters = line.split("");
-    let unique = new Set(characters);
-
-    if (unique.size === 1 || (unique.size === 2 && unique.has("?"))) {
-      return acc + 1;
-    }
-    if (unique.size === 2 && !unique.has("?")) {
-      return acc + 2;
-    }
-
-    const shortestLengthInstruction = findShortestRepeatingPattern(characters);
+  let numInstructionsRequired = lines.reduce((acc, line, i) => {
+    const shortestLengthInstruction = findShortestRepeatingPattern(line);
 
     return acc + shortestLengthInstruction;
   }, 0);
 
-  console.log("total number of instructions:", numInstructionsRequired);
+  console.log("P1:", numInstructionsRequired);
+  console.log("P2:", findShortestRepeatingPattern(singleLine));
 });
+function findShortestRepeatingPattern(line) {
+  let characters = line.split("");
+  let unique = new Set(characters);
 
-function findShortestRepeatingPattern(characters) {
+  if (unique.size === 1 || (unique.size === 2 && unique.has("?"))) return 1;
+
   let instructionLength = 2;
   let charsEditable = [...characters];
   let found = false;
@@ -38,9 +36,7 @@ function findShortestRepeatingPattern(characters) {
       return [charsEditable[indexToCheck], "?"].indexOf(character) !== -1;
     });
 
-    if (found) {
-      return instructionLength;
-    }
+    if (found) return instructionLength;
 
     charsEditable = [...characters];
     instructionLength++;
