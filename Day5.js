@@ -14,7 +14,7 @@ fs.readFile("Day5.txt", "utf8", function (err, data) {
 });
 
 function buttonPermutate(buttons, microwaveVal, nextNumPressed) {
-  if (nextNumPressed > buttons.length) return;
+  if (microwaveVal === null) return;
 
   for (let i = 0; i < buttons.length; i++) {
     buttonPermutate(
@@ -47,14 +47,15 @@ function pressButton(button, currVal = 0) {
   } else if (removeLast) {
     const arrayOfCurr = currVal.toString().split("");
     arrayOfCurr.pop();
-    newVal = Number(arrayOfCurr);
+    newVal = Number(arrayOfCurr.join(""));
   } else {
     console.log("uh oh, no match found!");
     process.exit();
   }
-
   if (newVal.toString().length <= 4) {
+    if (numbersReached.has(newVal)) return null;
+
     numbersReached.add(newVal);
     return newVal;
-  } else return currVal;
+  } else return null;
 }
