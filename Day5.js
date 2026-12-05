@@ -8,23 +8,22 @@ fs.readFile("Day5.txt", "utf8", function (err, data) {
   }
   let buttons = data.split(" ");
 
-  for (i = 0; i < buttons.length; i++) {
-    const firstButtonVal = pressButton(buttons[i]);
-    for (j = 0; j < buttons.length; j++) {
-      const secondButtonVal = pressButton(buttons[j], firstButtonVal);
-      for (k = 0; k < buttons.length; k++) {
-        pressButton(buttons[k], secondButtonVal);
-      }
-    }
-  }
+  buttonPermutate(buttons, 0, 1);
 
-  // console.log([...numbersReached].sort((a, b) => a - b).join("\n"));
-
-  console.log(
-    "P1:",
-    [...numbersReached].reduce((total, num) => total + num, 0)
-  );
+  console.log([...numbersReached].reduce((total, num) => total + num, 0));
 });
+
+function buttonPermutate(buttons, microwaveVal, nextNumPressed) {
+  if (nextNumPressed > buttons.length) return;
+
+  for (let i = 0; i < buttons.length; i++) {
+    buttonPermutate(
+      buttons,
+      pressButton(buttons[i], microwaveVal),
+      nextNumPressed + 1
+    );
+  }
+}
 
 function pressButton(button, currVal = 0) {
   const append = button.match(/^\[(\d)\]$/);
@@ -54,6 +53,8 @@ function pressButton(button, currVal = 0) {
     process.exit();
   }
 
-  numbersReached.add(newVal);
-  return newVal;
+  if (newVal.toString().length <= 4) {
+    numbersReached.add(newVal);
+    return newVal;
+  } else return currVal;
 }
